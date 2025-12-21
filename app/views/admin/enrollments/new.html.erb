@@ -1,0 +1,38 @@
+<% content_for :title, "New Enrollment" %>
+
+<div class="card">
+  <h2>New Enrollment</h2>
+
+  <%= form_with model: [:admin, @enrollment] do |f| %>
+    <% if @enrollment.errors.any? %>
+      <div class="flash alert">
+        <ul>
+          <% @enrollment.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :batch_id, "Batch" %>
+      <%= f.select :batch_id, @batches.map { |b| [b.name, b.id] }, { prompt: "Select a batch" }, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :student_id, "Student" %>
+      <%= f.select :student_id, @students.map { |s| [s.email, s.id] }, { prompt: "Select a student" }, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :status %>
+      <%= f.select :status, Enrollment.statuses.keys.map { |s| [s.humanize, s] }, { prompt: "Select status" }, required: true %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Create Enrollment", class: "btn" %>
+      <%= link_to "Cancel", admin_enrollments_path, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+

@@ -1,0 +1,40 @@
+<% content_for :title, "Add Student" %>
+
+<div class="card">
+  <h2>Add Student to <%= @batch.name %></h2>
+
+  <%= form_with model: [:school_admin, @batch.course, @batch, @student], url: school_admin_course_batch_students_path(@batch.course, @batch) do |f| %>
+    <% if @student.errors.any? %>
+      <div class="flash alert">
+        <ul>
+          <% @student.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :email %>
+      <%= f.email_field :email, required: true %>
+      <small style="color: #666;">If student exists, they will be added. If not, a new account will be created.</small>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password %>
+      <%= f.password_field :password, minlength: 6 %>
+      <small style="color: #666;">Required only if creating a new student account.</small>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation %>
+      <%= f.password_field :password_confirmation, minlength: 6 %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Add Student", class: "btn" %>
+      <%= link_to "Cancel", school_admin_course_batch_path(@batch.course, @batch), class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+

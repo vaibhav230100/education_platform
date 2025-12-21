@@ -1,0 +1,1339 @@
+{
+	"info": {
+		"_postman_id": "education-platform-api",
+		"name": "Education Platform API",
+		"description": "Complete API collection for Education Platform with authentication and all endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"auth_token\", jsonData.token);",
+									"    pm.collectionVariables.set(\"user_id\", jsonData.user.id);",
+									"    pm.collectionVariables.set(\"user_role\", jsonData.user.role);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login endpoint. Returns JWT token. Use this token in Authorization header for other requests."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User (Me)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"me"
+							]
+						},
+						"description": "Get current authenticated user information"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints"
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Schools",
+					"item": [
+						{
+							"name": "List All Schools",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/schools",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"schools"
+									]
+								},
+								"description": "Get all schools (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get School",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/schools/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"schools",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Get a specific school by ID (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Create School",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"school\": {\n        \"name\": \"Example High School\",\n        \"address\": \"123 Main St, City, State\",\n        \"phone\": \"+1234567890\",\n        \"email\": \"contact@examplehighschool.com\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/schools",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"schools"
+									]
+								},
+								"description": "Create a new school (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Update School",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"school\": {\n        \"name\": \"Updated School Name\",\n        \"address\": \"456 New St, City, State\",\n        \"phone\": \"+0987654321\",\n        \"email\": \"newemail@school.com\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/schools/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"schools",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Update a school (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete School",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/schools/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"schools",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Delete a school (Admin only)"
+							},
+							"response": []
+						}
+					],
+					"description": "School management endpoints (Admin only)"
+				},
+				{
+					"name": "School Admins",
+					"item": [
+						{
+							"name": "Create School Admin",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"user\": {\n        \"email\": \"schooladmin@example.com\",\n        \"password\": \"password123\",\n        \"password_confirmation\": \"password123\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/schools/:school_id/school_admins",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"schools",
+										":school_id",
+										"school_admins"
+									],
+									"variable": [
+										{
+											"key": "school_id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Create a school admin for a specific school (Admin only)"
+							},
+							"response": []
+						}
+					],
+					"description": "School admin management (Admin only)"
+				},
+				{
+					"name": "Courses",
+					"item": [
+						{
+							"name": "List All Courses",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/courses",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"courses"
+									]
+								},
+								"description": "Get all courses (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Course",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/courses/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"courses",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Get a specific course by ID (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Create Course",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"course\": {\n        \"name\": \"Mathematics 101\",\n        \"description\": \"Introduction to Mathematics\",\n        \"school_id\": 1\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/courses",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"courses"
+									]
+								},
+								"description": "Create a new course (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Course",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"course\": {\n        \"name\": \"Updated Course Name\",\n        \"description\": \"Updated description\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/courses/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"courses",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Update a course (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Course",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/courses/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"courses",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Delete a course (Admin only)"
+							},
+							"response": []
+						}
+					],
+					"description": "Course management endpoints (Admin only)"
+				},
+				{
+					"name": "Batches",
+					"item": [
+						{
+							"name": "List All Batches",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/batches",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"batches"
+									]
+								},
+								"description": "Get all batches (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Batch",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/batches/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"batches",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Get a specific batch by ID (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Create Batch",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"batch\": {\n        \"name\": \"Batch A - 2024\",\n        \"start_date\": \"2024-01-01\",\n        \"end_date\": \"2024-12-31\",\n        \"course_id\": 1\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/batches",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"batches"
+									]
+								},
+								"description": "Create a new batch (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Batch",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"batch\": {\n        \"name\": \"Updated Batch Name\",\n        \"start_date\": \"2024-02-01\",\n        \"end_date\": \"2024-12-31\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/batches/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"batches",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Update a batch (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Batch",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/batches/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"batches",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Delete a batch (Admin only)"
+							},
+							"response": []
+						}
+					],
+					"description": "Batch management endpoints (Admin only)"
+				},
+				{
+					"name": "Enrollments",
+					"item": [
+						{
+							"name": "List All Enrollments",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/enrollments",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"enrollments"
+									]
+								},
+								"description": "Get all enrollments (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Enrollment",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/enrollments/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"enrollments",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Get a specific enrollment by ID (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Create Enrollment",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"enrollment\": {\n        \"batch_id\": 1,\n        \"student_id\": 1,\n        \"status\": \"approved\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/enrollments",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"enrollments"
+									]
+								},
+								"description": "Create a new enrollment (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Enrollment",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"enrollment\": {\n        \"status\": \"approved\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/enrollments/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"enrollments",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Update an enrollment (Admin only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Enrollment",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/admin/enrollments/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"admin",
+										"enrollments",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Delete an enrollment (Admin only)"
+							},
+							"response": []
+						}
+					],
+					"description": "Enrollment management endpoints (Admin only)"
+				}
+			],
+			"description": "Admin-only endpoints"
+		},
+		{
+			"name": "School Admin",
+			"item": [
+				{
+					"name": "Courses",
+					"item": [
+						{
+							"name": "List Courses",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/school_admin/courses",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"school_admin",
+										"courses"
+									]
+								},
+								"description": "Get all courses for the school admin's school"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Course",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/school_admin/courses/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"school_admin",
+										"courses",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Get a specific course"
+							},
+							"response": []
+						},
+						{
+							"name": "Create Course",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"course\": {\n        \"name\": \"Mathematics 101\",\n        \"description\": \"Introduction to Mathematics\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/school_admin/courses",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"school_admin",
+										"courses"
+									]
+								},
+								"description": "Create a new course for the school"
+							},
+							"response": []
+						}
+					],
+					"description": "Course management endpoints"
+				},
+				{
+					"name": "Batches",
+					"item": [
+						{
+							"name": "Create Batch",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"batch\": {\n        \"name\": \"Batch A - 2024\",\n        \"start_date\": \"2024-01-01\",\n        \"end_date\": \"2024-12-31\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/school_admin/courses/:course_id/batches",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"school_admin",
+										"courses",
+										":course_id",
+										"batches"
+									],
+									"variable": [
+										{
+											"key": "course_id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Create a new batch for a course"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Batch",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/school_admin/courses/:course_id/batches/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"school_admin",
+										"courses",
+										":course_id",
+										"batches",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "course_id",
+											"value": "1"
+										},
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Get a specific batch with enrollments and students"
+							},
+							"response": []
+						}
+					],
+					"description": "Batch management endpoints"
+				},
+				{
+					"name": "Students",
+					"item": [
+						{
+							"name": "Create Student",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"user\": {\n        \"email\": \"student@example.com\",\n        \"password\": \"password123\",\n        \"password_confirmation\": \"password123\"\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/school_admin/courses/:course_id/batches/:batch_id/students",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"school_admin",
+										"courses",
+										":course_id",
+										"batches",
+										":batch_id",
+										"students"
+									],
+									"variable": [
+										{
+											"key": "course_id",
+											"value": "1"
+										},
+										{
+											"key": "batch_id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Create a student and enroll them in a batch (auto-approved)"
+							},
+							"response": []
+						}
+					],
+					"description": "Student management endpoints"
+				},
+				{
+					"name": "Enrollments",
+					"item": [
+						{
+							"name": "Approve Enrollment",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"action_type\": \"approve\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/school_admin/courses/:course_id/batches/:batch_id/enrollments/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"school_admin",
+										"courses",
+										":course_id",
+										"batches",
+										":batch_id",
+										"enrollments",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "course_id",
+											"value": "1"
+										},
+										{
+											"key": "batch_id",
+											"value": "1"
+										},
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Approve a pending enrollment request"
+							},
+							"response": []
+						},
+						{
+							"name": "Deny Enrollment",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"action_type\": \"deny\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/school_admin/courses/:course_id/batches/:batch_id/enrollments/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"school_admin",
+										"courses",
+										":course_id",
+										"batches",
+										":batch_id",
+										"enrollments",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "course_id",
+											"value": "1"
+										},
+										{
+											"key": "batch_id",
+											"value": "1"
+										},
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Deny a pending enrollment request"
+							},
+							"response": []
+						}
+					],
+					"description": "Enrollment management endpoints"
+				}
+			],
+			"description": "School Admin-only endpoints"
+		},
+		{
+			"name": "Student",
+			"item": [
+				{
+					"name": "Batches",
+					"item": [
+						{
+							"name": "List My Batches",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/students/batches",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"students",
+										"batches"
+									]
+								},
+								"description": "Get all batches the student is enrolled in"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Batch",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/v1/students/batches/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"students",
+										"batches",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Get a specific batch with classmates (only approved enrollments)"
+							},
+							"response": []
+						},
+						{
+							"name": "Request Enrollment",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"batch_id\": 1\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/students/batches",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"students",
+										"batches"
+									]
+								},
+								"description": "Request enrollment in a batch (creates pending enrollment)"
+							},
+							"response": []
+						}
+					],
+					"description": "Student batch endpoints"
+				}
+			],
+			"description": "Student-only endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_role",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

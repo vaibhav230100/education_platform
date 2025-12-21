@@ -1,0 +1,44 @@
+<% content_for :title, "Request Enrollment" %>
+
+<div class="card">
+  <h2>Request Enrollment in a Batch</h2>
+
+  <% if @batches.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Batch Name</th>
+          <th>Course</th>
+          <th>School</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @batches.each do |batch| %>
+          <tr>
+            <td><%= batch.name %></td>
+            <td><%= batch.course.name %></td>
+            <td><%= batch.course.school.name %></td>
+            <td><%= batch.start_date.strftime("%B %d, %Y") %></td>
+            <td><%= batch.end_date.strftime("%B %d, %Y") %></td>
+            <td>
+              <%= form_with url: students_batches_path, method: :post, local: true do |f| %>
+                <%= hidden_field_tag :batch_id, batch.id %>
+                <%= f.submit "Request Enrollment", class: "btn" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No available batches to enroll in.</p>
+  <% end %>
+
+  <div class="actions" style="margin-top: 1.5rem;">
+    <%= link_to "Back", students_batches_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+

@@ -1,0 +1,39 @@
+<% content_for :title, "New School Admin" %>
+
+<div class="card">
+  <h2>New School Admin for <%= @school.name %></h2>
+
+  <%= form_with model: [:admin, @school, @school_admin], url: admin_school_school_admins_path(@school) do |f| %>
+    <% if @school_admin.errors.any? %>
+      <div class="flash alert">
+        <ul>
+          <% @school_admin.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :email %>
+      <%= f.email_field :email, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password %>
+      <%= f.password_field :password, required: true, minlength: 6 %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation %>
+      <%= f.password_field :password_confirmation, required: true, minlength: 6 %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Create School Admin", class: "btn" %>
+      <%= link_to "Cancel", admin_school_path(@school), class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
+

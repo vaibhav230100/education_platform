@@ -1,0 +1,20 @@
+<% content_for :title, "Enrollment Details" %>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h2>Enrollment Details</h2>
+    <div>
+      <%= link_to "Edit", edit_admin_enrollment_path(@enrollment), class: "btn btn-secondary" %>
+      <%= button_to "Delete", admin_enrollment_path(@enrollment), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger", form: { style: "display: inline;" } %>
+      <%= link_to "Back", admin_enrollments_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+
+  <p><strong>Student:</strong> <%= @enrollment.student.email %></p>
+  <p><strong>Batch:</strong> <%= @enrollment.batch.name %></p>
+  <p><strong>Course:</strong> <%= @enrollment.batch.course.name %></p>
+  <p><strong>School:</strong> <%= @enrollment.batch.course.school.name %></p>
+  <p><strong>Status:</strong> <span class="badge badge-<%= @enrollment.status %>"><%= @enrollment.status %></span></p>
+  <p><strong>Created:</strong> <%= @enrollment.created_at.strftime("%B %d, %Y") %></p>
+</div>
+

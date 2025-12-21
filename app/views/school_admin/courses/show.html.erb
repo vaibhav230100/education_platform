@@ -1,0 +1,47 @@
+<% content_for :title, @course.name %>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h2><%= @course.name %></h2>
+    <div>
+      <%= link_to "New Batch", new_school_admin_course_batch_path(@course), class: "btn" %>
+      <%= link_to "Back", school_admin_courses_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+
+  <% if @course.description.present? %>
+    <p><%= @course.description %></p>
+  <% end %>
+</div>
+
+<div class="card">
+  <h2>Batches</h2>
+
+  <% if @batches.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @batches.each do |batch| %>
+          <tr>
+            <td><%= batch.name %></td>
+            <td><%= batch.start_date.strftime("%B %d, %Y") %></td>
+            <td><%= batch.end_date.strftime("%B %d, %Y") %></td>
+            <td>
+              <%= link_to "View", school_admin_course_batch_path(@course, batch), class: "btn btn-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No batches yet. <%= link_to "Create one", new_school_admin_course_batch_path(@course) %>.</p>
+  <% end %>
+</div>
+

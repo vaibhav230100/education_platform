@@ -1,0 +1,39 @@
+<% content_for :title, "New Batch" %>
+
+<div class="card">
+  <h2>New Batch for <%= @course.name %></h2>
+
+  <%= form_with model: [:school_admin, @course, @batch], url: school_admin_course_batches_path(@course) do |f| %>
+    <% if @batch.errors.any? %>
+      <div class="flash alert">
+        <ul>
+          <% @batch.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :name %>
+      <%= f.text_field :name, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :start_date %>
+      <%= f.date_field :start_date, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :end_date %>
+      <%= f.date_field :end_date, required: true %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Create Batch", class: "btn" %>
+      <%= link_to "Cancel", school_admin_course_path(@course), class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
+

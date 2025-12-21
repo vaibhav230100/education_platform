@@ -1,0 +1,79 @@
+<% content_for :title, "Dashboard - School Admin" %>
+
+<div class="card">
+  <h2>School: <%= @school.name %></h2>
+  <p><%= link_to "Edit School Information", edit_school_admin_school_path, class: "btn btn-secondary" %></p>
+</div>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h2>Courses</h2>
+    <%= link_to "New Course", new_school_admin_course_path, class: "btn" %>
+  </div>
+
+  <% if @courses.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Batches</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @courses.each do |course| %>
+          <tr>
+            <td><%= course.name %></td>
+            <td><%= course.batches.count %></td>
+            <td>
+              <%= link_to "View", school_admin_course_path(course), class: "btn btn-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No courses yet. <%= link_to "Create one", new_school_admin_course_path %>.</p>
+  <% end %>
+</div>
+
+<div class="card">
+  <h2>Pending Enrollment Requests</h2>
+
+  <% if @pending_enrollments.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Batch</th>
+          <th>Course</th>
+          <th>Requested</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @pending_enrollments.each do |enrollment| %>
+          <tr>
+            <td><%= enrollment.student.email %></td>
+            <td><%= enrollment.batch.name %></td>
+            <td><%= enrollment.batch.course.name %></td>
+            <td><%= enrollment.created_at.strftime("%B %d, %Y") %></td>
+            <td>
+              <%= form_with url: school_admin_course_batch_enrollment_path(enrollment.batch.course, enrollment.batch, enrollment), method: :patch, local: true, style: "display: inline;" do |f| %>
+                <%= hidden_field_tag :action_type, "approve" %>
+                <%= f.submit "Approve", class: "btn btn-success", style: "margin-right: 0.5rem;" %>
+              <% end %>
+              <%= form_with url: school_admin_course_batch_enrollment_path(enrollment.batch.course, enrollment.batch, enrollment), method: :patch, local: true, style: "display: inline;" do |f| %>
+                <%= hidden_field_tag :action_type, "deny" %>
+                <%= f.submit "Deny", class: "btn btn-danger" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No pending enrollment requests.</p>
+  <% end %>
+</div>
+

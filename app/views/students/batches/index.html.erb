@@ -1,0 +1,50 @@
+<% content_for :title, "My Batches" %>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h2>My Batches</h2>
+    <%= link_to "Request Enrollment", new_students_batch_path, class: "btn" %>
+  </div>
+  <% if @batches.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Batch Name</th>
+          <th>Course</th>
+          <th>School</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @batches.each do |batch| %>
+          <% enrollment = current_user.enrollments.find_by(batch: batch) %>
+          <tr>
+            <td><%= batch.name %></td>
+            <td><%= batch.course.name %></td>
+            <td><%= batch.course.school.name %></td>
+            <td><%= batch.start_date.strftime("%B %d, %Y") %></td>
+            <td><%= batch.end_date.strftime("%B %d, %Y") %></td>
+            <td>
+              <span class="badge badge-<%= enrollment.status %>">
+                <%= enrollment.status.humanize %>
+              </span>
+            </td>
+            <td>
+              <% if enrollment.approved? %>
+                <%= link_to "View", students_batch_path(batch), class: "btn btn-secondary" %>
+              <% else %>
+                <span style="color: #999;">Pending approval</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>You are not enrolled in any batches yet. <%= link_to "Request enrollment", new_students_batch_path %>.</p>
+  <% end %>
+</div>
+

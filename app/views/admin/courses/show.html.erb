@@ -1,0 +1,44 @@
+<% content_for :title, @course.name %>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h2><%= @course.name %></h2>
+    <div>
+      <%= link_to "Edit", edit_admin_course_path(@course), class: "btn btn-secondary" %>
+      <%= button_to "Delete", admin_course_path(@course), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger", form: { style: "display: inline;" } %>
+      <%= link_to "Back", admin_courses_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+
+  <p><strong>School:</strong> <%= @course.school.name %></p>
+  <% if @course.description.present? %>
+    <p><strong>Description:</strong> <%= @course.description %></p>
+  <% end %>
+</div>
+
+<div class="card">
+  <h2>Batches</h2>
+  <% if @course.batches.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @course.batches.each do |batch| %>
+          <tr>
+            <td><%= batch.name %></td>
+            <td><%= batch.start_date.strftime("%B %d, %Y") %></td>
+            <td><%= batch.end_date.strftime("%B %d, %Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No batches yet.</p>
+  <% end %>
+</div>
+

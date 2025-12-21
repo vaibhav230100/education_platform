@@ -1,0 +1,38 @@
+<% content_for :title, "New Course" %>
+
+<div class="card">
+  <h2>New Course</h2>
+
+  <%= form_with model: [:admin, @course] do |f| %>
+    <% if @course.errors.any? %>
+      <div class="flash alert">
+        <ul>
+          <% @course.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :school_id, "School" %>
+      <%= f.select :school_id, @schools.map { |s| [s.name, s.id] }, { prompt: "Select a school" }, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :name %>
+      <%= f.text_field :name, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description %>
+      <%= f.text_area :description %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Create Course", class: "btn" %>
+      <%= link_to "Cancel", admin_courses_path, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
