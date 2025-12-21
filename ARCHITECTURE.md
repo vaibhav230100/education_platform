@@ -53,19 +53,19 @@ education_platform/
 - `ApiAuthenticatable` decodes token and sets `current_api_user`
 - Role-based access enforced in controllers
 
-## Authorization Matrix
 
-| Resource | Admin | SchoolAdmin | Student |
-|----------|-------|-------------|---------|
-| Schools (all) | ✅ CRUD | ❌ | ❌ |
-| Own School | ✅ | ✅ Update | ❌ |
-| Courses (all) | ✅ | ❌ | ❌ |
-| Own School Courses | ✅ | ✅ CRUD | ❌ |
-| Batches (all) | ✅ | ❌ | ❌ |
-| Own School Batches | ✅ | ✅ CRUD | View enrolled only |
-| Enrollments (all) | ✅ | ❌ | ❌ |
-| Own School Enrollments | ✅ | ✅ Approve/Deny | ❌ |
-| Own Enrollments | ✅ | ❌ | ✅ Request/View |
+# Authorization Explained
+
+- **Schools (all)**: Admin can do everything (CRUD). SchoolAdmin and Student cannot access.  
+- **Own School**: Admin has full access. SchoolAdmin can update their school. Student cannot access.  
+- **Courses (all schools)**: Only Admin has full access. SchoolAdmin and Student cannot access.  
+- **Own School Courses**: Admin full access. SchoolAdmin can create, read, update, delete courses for their school. Student cannot access.  
+- **Batches (all schools)**: Only Admin has full access. SchoolAdmin and Student cannot access.  
+- **Own School Batches**: Admin full access. SchoolAdmin can manage batches for their school. Student can only view batches they are enrolled in.  
+- **Enrollments (all schools)**: Only Admin has full access. SchoolAdmin and Student cannot access.  
+- **Own School Enrollments**: Admin full access. SchoolAdmin can approve or deny enrollment requests. Student cannot access.  
+- **Own Enrollments**: Admin full access. SchoolAdmin cannot access. Student can request new enrollments and view their own approved enrollments.  
+
 
 ## Enrollment Flow
 

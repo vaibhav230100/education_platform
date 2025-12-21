@@ -1,7 +1,43 @@
 # Education Management Platform
 
-	A Ruby on Rails app to manage schools, courses, batches, students,
-	and enrollments with role-based access.
+Rails app for managing schools, courses, batches, and student enrollments. Has three user roles: Admin, School Admin, and Student.
+
+Setup
+
+What you need
+- Ruby 3.0+
+- PostgreSQL
+- Bundler
+
+Getting started
+
+1. Clone the repo and go into the folder
+   cd education_platform
+
+2. Install gems
+   bundle install
+
+3. Create and setup database
+   rails db:create
+   rails db:migrate
+   rails db:seed
+
+4. Start the server
+   rails server
+
+5. Open `http://localhost:3000` in your browser
+Login credentials
+
+After seeding, you can login with:
+
+- Admin: `admin@example.com` / `password123`
+- School Admin: `admin@railsacademy.com` / `password123`
+- Student: `student1@example.com` / `password123`
+
+### Running tests
+rspec
+
+## How it works
 
 ## Architecture
 	- Rails MVC structure
